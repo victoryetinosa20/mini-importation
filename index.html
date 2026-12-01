@@ -994,6 +994,177 @@ src="https://www.facebook.com/tr?id=1282299644100070&ev=PageView&noscript=1"
         </div>
     </section>
 
+    <!-- ============ BANK TRANSFER CHECKOUT SECTION ============ -->
+<!-- Tip: Set id="checkout" so the "YES, TURN MY STOCK TO CASH →" buttons scroll right here -->
+<section id="checkout" class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint py-14 px-5">
+    <div class="max-w-[850px] w-full">
+
+        <!-- Main Card Container (Matches Pricing & Offer Box Style) -->
+        <div class="bg-white border-[2px] border-[#313840] shadow-lg overflow-hidden">
+
+            <!-- Top Blue Banner -->
+            <div class="bg-[#1f5da0] text-white text-center py-6 px-6">
+                <span class="inline-block bg-white/15 text-white text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded mb-2">
+                    Bank Transfer
+                </span>
+                <h2 class="font-serif font-extrabold text-2xl md:text-3xl leading-tight">
+                    Pay via Bank Transfer
+                </h2>
+                <p class="text-blue-100 text-sm md:text-base mt-1.5 font-medium">
+                    Secure &middot; Fast &middot; Trusted by 100+ Students
+                </p>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6 md:p-10 text-[1.05rem] leading-[1.75]">
+
+                <!-- 📋 TRANSFER DETAILS (Matches Dashed Warm Box) -->
+                <div class="border-[2px] border-dashed border-[#d19e66] bg-[#fefbf3] p-6 md:p-8 rounded mb-10">
+                    <h3 class="font-serif font-bold text-black text-xl mb-5 flex items-center gap-2">
+                        <span>📋</span> Transfer Details
+                    </h3>
+
+                    <div class="divide-y divide-[#d19e66]/40">
+                        <!-- Bank Name -->
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+                            <span class="text-gray-600 text-sm uppercase tracking-wider font-semibold">Bank Name</span>
+                            <span class="font-extrabold text-black text-lg">ZENITH BANK</span>
+                        </div>
+
+                        <!-- Account Number + Copy Button -->
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2">
+                            <span class="text-gray-600 text-sm uppercase tracking-wider font-semibold">Account Number</span>
+                            <div class="flex items-center gap-3">
+                                <span id="account-number" class="font-serif font-black text-2xl text-[#1f5da0] tracking-wider">2264641557</span>
+                                <button type="button"
+                                        onclick="copyAccountNumber(this)"
+                                        class="bg-[#1f5da0] hover:bg-[#17467a] active:scale-95 text-white text-xs font-bold uppercase tracking-wide px-3.5 py-1.5 rounded transition-all cursor-pointer shadow-sm">
+                                    Copy
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Account Name -->
+                        <div class="py-3.5 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+                            <span class="text-gray-600 text-sm uppercase tracking-wider font-semibold">Account Name</span>
+                            <span class="font-extrabold text-black text-base md:text-lg">VICTORY ETINOSA EHIGIAMUSOE</span>
+                        </div>
+
+                        <!-- Amount to Pay -->
+                        <div class="pt-4 pb-1 flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1">
+                            <span class="text-gray-600 text-sm uppercase tracking-wider font-semibold">Amount to Pay</span>
+                            <span class="font-serif font-extrabold text-2xl md:text-3xl text-[#cc0000]">₦3,500</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 📝 PAYMENT INSTRUCTIONS (Matches Numbered Step Sequence) -->
+                <div class="mb-10">
+                    <h3 class="font-serif font-bold text-black text-xl mb-6 flex items-center gap-2">
+                        <span>📝</span> Payment Instructions
+                    </h3>
+
+                    <ol class="space-y-5">
+                        <li class="flex items-start gap-4">
+                            <span class="bg-[#1f5da0] text-white font-extrabold text-sm w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <span>Transfer exactly <strong class="text-black">₦3,500</strong> to the account above.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="bg-[#1f5da0] text-white font-extrabold text-sm w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <span>Use <strong class="bg-[#ffe066]/60 px-1.5 py-0.5 rounded text-black">"THE STOCK TO CASH PLAYBOOK™-[YOUR NAME]"</strong> as the narration.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="bg-[#1f5da0] text-white font-extrabold text-sm w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <span>Take a <strong class="text-black">screenshot</strong> of your successful transfer.</span>
+                        </li>
+                        <li class="flex items-start gap-4">
+                            <span class="bg-[#1f5da0] text-white font-extrabold text-sm w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5">4</span>
+                            <span>Send the screenshot to our <strong class="text-black">WhatsApp</strong> below.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <!-- ✅ AFTER PAYMENT CONFIRMATION (Matches Option A Green Callout Box) -->
+                <div class="border-2 border-green-600 bg-[#f0fdf4] p-6 md:p-7 rounded mb-8">
+                    <h3 class="font-serif font-bold text-green-800 text-lg md:text-xl mb-4 flex items-center gap-2">
+                        <span>✅</span> After Payment Confirmation
+                    </h3>
+
+                    <ul class="space-y-3 text-gray-800">
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-extrabold text-lg leading-none mt-1">✓</span>
+                            <span><strong>WhatsApp confirmation</strong> sent to you instantly</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-extrabold text-lg leading-none mt-1">✓</span>
+                            <span><strong>Email confirmation</strong> within 30 minutes</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-green-600 font-extrabold text-lg leading-none mt-1">✓</span>
+                            <span><strong>Instant playbook access link</strong> sent</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- WHATSAPP CTA BUTTON -->
+                <!-- REPLACE "YOUR_WHATSAPP_NUMBER" (e.g., 2349069363585) BELOW -->
+                <div class="flex justify-center w-full my-6">
+                    <a href="https://wa.me/YOUR_WHATSAPP"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="bg-[#25D366] hover:bg-[#1ebe5d] text-white font-extrabold py-5 px-6 md:px-10 rounded shadow-[0_5px_0_#199a48] text-lg md:text-xl transition-transform active:translate-y-[5px] active:shadow-none text-center w-full max-w-[650px] flex items-center justify-center gap-3">
+                        <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+                            <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.73.71 5.4 2.07 7.75L.38 31.62l8.08-2.12A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.79 1.26 1.28-4.67-.32-.51A12.82 12.82 0 0 1 3.12 16C3.12 8.9 8.9 3.12 16 3.12S28.88 8.9 28.88 16 23.1 28.88 16 28.88zm7.06-9.63c-.39-.19-2.29-1.13-2.64-1.26-.36-.13-.62-.19-.88.19-.26.39-1 1.26-1.23 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.93-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.18-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.88-2.11-1.2-2.89-.32-.76-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.03.49-.36.39-1.36 1.33-1.36 3.24s1.39 3.76 1.58 4.02c.19.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.21.82.93.3 1.78.25 2.45.15.75-.11 2.29-.94 2.61-1.84.32-.91.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/>
+                        </svg>
+                        <span>Send Payment Proof on WhatsApp</span>
+                    </a>
+                </div>
+
+                <!-- SECURITY BADGE FOOTER -->
+                <div class="border-t border-gray-200 pt-5 mt-6 text-center">
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        🔒 <strong class="text-gray-800">Secure Payment:</strong> Your payment is protected. We only process confirmed bank transfers.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Copy-to-Clipboard Script for Account Number -->
+<!-- Copy-to-Clipboard Script for Account Number -->
+<script>
+    function copyAccountNumber(btn) {
+        const acctNum = document.getElementById('account-number').innerText.trim();
+        const originalText = btn.innerText;
+
+        const showCopied = () => {
+            btn.innerText = '✓ Copied!';
+            btn.classList.remove('bg-[#1f5da0]', 'hover:bg-[#17467a]');
+            btn.classList.add('bg-green-600');
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.classList.remove('bg-green-600');
+                btn.classList.add('bg-[#1f5da0]', 'hover:bg-[#17467a]');
+            }, 2000);
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(acctNum).then(showCopied);
+        } else {
+            const tempInput = document.createElement('input');
+            tempInput.value = acctNum;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showCopied();
+        }
+    }
+</script>
+
     <!-- ============ FLOATING WHATSAPP BUTTON ============ -->
     <!-- REPLACE "https://wa.me/YOUR_WHATSAPP_LINK" WITH VICTORY'S WHATSAPP LINK -->
     <a id="whatsapp-float"
