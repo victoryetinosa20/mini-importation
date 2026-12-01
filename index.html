@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn Unsold Stock Into Daily Bank Alerts | The Stock To Cash Playbook™</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500;600;700;800&family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <!-- Optional: Add your Microsoft Clarity / Meta Pixel script here -->
+
+    <style>
+        html, body { overflow-x: hidden; scroll-behavior: smooth; }
+        body { font-family: 'Inter', sans-serif; background-color: #f7f9fc; }
+
+        .font-handwriting { font-family: 'Caveat', cursive; }
+        .font-serif { font-family: 'Merriweather', serif; }
+
+        /* ---- COSMETIC: Drop Cap ---- */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: 'Merriweather', serif;
+            font-size: 3.8em;
+            line-height: 0.75;
+            padding-right: 0.1em;
+            padding-top: 0.05em;
+            font-weight: 900;
+            color: #1f5da0;
+        }
+
+        #whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            z-index: 9998;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: #25D366;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 0.875rem;
+            padding: 11px 16px;
+            border-radius: 9999px;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(16px);
+            transition: bottom 0.3s ease-in-out, opacity 0.3s ease-in-out, transform 0.3s ease-in-out, background-color 0.2s ease;
+        }
+
+        #whatsapp-float.show {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translateY(0);
+        }
+
+        #whatsapp-float.show:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-2px);
+        }
+
+        #whatsapp-float svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+
+        #sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #ffffff;
+            padding: 12px;
+            text-align: center;
+            transform: translateY(100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 9999;
+            box-shadow: 0 -4px 18px rgba(0,0,0,0.12);
+        }
+
+        #sticky-cta.show {
+            transform: translateY(0);
+        }
+
+        /* ---- COSMETIC: Yellow Highlighter ---- */
+        .highlight {
+            background: linear-gradient(180deg, transparent 55%, #ffe066 55%);
+            padding: 0 2px;
+        }
+
+        .underscore {
+            text-decoration: underline;
+            text-decoration-color: #1f5da0;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            font-weight: 700;
+        }
+
+        .screen-tint { background-color: #f7f9fc; }
+        .screen-tint-warm { background-color: #fefbf3; }
+
+        /* ---- COSMETIC: Striped Blue Callout Box ---- */
+        .striped-blue-box {
+            background: repeating-linear-gradient(
+                -45deg,
+                #1f5da0,
+                #1f5da0 12px,
+                #1a4f8a 12px,
+                #1a4f8a 24px
+            );
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(31, 93, 160, 0.2);
+        }
+
+        /* ---- COSMETIC: Indenting ---- */
+        .indented { text-indent: 2em; }
+
+        /* ---- COSMETIC: Captions ---- */
+        .img-caption {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            color: #666;
+            font-style: italic;
+            text-align: center;
+            margin-top: 0.6rem;
+            line-height: 1.4;
+        }
+
+        /* ---- COSMETIC: Borders + Guarantee text box ---- */
+        .guarantee-box {
+            border: 3px solid #cc0000;
+            background: #fffdf7;
+            position: relative;
+        }
+        .guarantee-box::before {
+            content: '✓ GUARANTEED';
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #cc0000;
+            color: white;
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 3px 16px;
+            letter-spacing: 1.5px;
+            border-radius: 3px;
+        }
+
+        /* ---- COSMETIC: Subheads (breadcrumbs) ---- */
+        .subhead-breadcrumb {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #1a1a1a;
+            margin-top: 1.8rem;
+            margin-bottom: 0.6rem;
+            line-height: 1.35;
+        }
+
+        /* ---- COSMETIC: Simulated Rubber Stamps ---- */
+        .rubber-stamp {
+            display: inline-block;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.78rem;
+            color: #c0392b;
+            border: 3px double #c0392b;
+            padding: 0.35rem 1rem;
+            border-radius: 4px;
+            transform: rotate(-3deg);
+            background: rgba(255,255,255,0.65);
+            mix-blend-mode: multiply;
+        }
+        .rubber-stamp.blue { color: #1a56a8; border-color: #1a56a8; }
+        .rubber-stamp.rotate-right { transform: rotate(2.5deg); }
+
+        /* ---- COSMETIC: Simulated Hand-Drawn Circle Scribbles ---- */
+        .circle-scribble {
+            display: inline-block;
+            padding: 0.15em 0.4em;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M8,32 C6,14 52,6 100,6 C152,6 194,14 192,32 C190,50 148,56 98,56 C50,56 10,50 8,32 C7,22 16,14 28,11' fill='none' stroke='%23cc0000' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        }
+        .circle-scribble-blue {
+            display: inline-block;
+            padding: 0.15em 0.4em;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60' preserveAspectRatio='none'%3E%3Cpath d='M8,32 C6,14 52,6 100,6 C152,6 194,14 192,32 C190,50 148,56 98,56 C50,56 10,50 8,32 C7,22 16,14 28,11' fill='none' stroke='%231a56a8' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+        }
+
+        /* ---- COSMETIC: Simulated Hand-Drawn Underlines ---- */
+        .scribble-underline {
+            display: inline-block;
+            padding-bottom: 0.3em;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M3,7 C40,2 80,9 120,4 C150,1 180,7 197,3' fill='none' stroke='%231a56a8' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 0.32em no-repeat;
+        }
+        .scribble-underline-red {
+            display: inline-block;
+            padding-bottom: 0.3em;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 10' preserveAspectRatio='none'%3E%3Cpath d='M3,7 C40,2 80,9 120,4 C150,1 180,7 197,3' fill='none' stroke='%23cc0000' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") bottom / 100% 0.32em no-repeat;
+        }
+
+        /* ---- COSMETIC: Simulated Handwritten Margin Notes ---- */
+        .doodle-note {
+            font-family: 'Caveat', cursive;
+            font-size: 1.45rem;
+            line-height: 1.15;
+            color: #1a56a8;
+            text-align: right;
+            transform: rotate(-1.5deg);
+            margin: 0.4rem 0 0.4rem auto;
+            max-width: 340px;
+            clear: right;
+        }
+        .doodle-note.red { color: #cc0000; }
+        @media (min-width: 1300px) {
+            .doodle-note {
+                float: right;
+                margin-right: -195px;
+                margin-top: 0.25rem;
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /* ---- COSMETIC: Personalization — blue graphic signature ---- */
+        .signature, .blue-sig {
+            font-family: 'Caveat', cursive;
+            color: #1a56a8;
+            font-size: 2.6rem;
+            line-height: 1;
+            transform: rotate(-3deg);
+            display: inline-block;
+        }
+
+        .cta-btn {
+            display: block;
+            width: 100%;
+            max-width: 620px;
+            margin: 2rem auto;
+            background: #f59e0b;
+            color: #ffffff;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            font-size: 1.05rem;
+            line-height: 1.3;
+            padding: 1.15rem 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 0 #b5540e;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .cta-btn:hover {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #b5540e, 0 8px 14px rgba(0,0,0,0.15);
+        }
+
+        /* Hero entrance animation */
+        .fade-up { opacity: 0; animation: fadeUp .8s ease forwards; }
+        .delay-1 { animation-delay: .15s; }
+        .delay-2 { animation-delay: .3s; }
+        .delay-4 { animation-delay: .6s; }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <!-- REPLACE "#buy" OR CHECKOUT URLS BELOW WITH YOUR ACTUAL PAYMENT / SELAR / NESTUGE LINK -->
+    <header class="bg-[#005bb5] px-3 sm:px-4 py-3 md:py-4 shadow-md">
+        <div class="max-w-6xl mx-auto flex justify-between items-center gap-2 sm:gap-1">
+            <div class="text-white font-bold tracking-wider sm:tracking-widest text-[11px] sm:text-base md:text-xl leading-none flex items-center gap-1">
+                <span class="text-white whitespace-nowrap">THE STOCK TO CASH PLAYBOOK<span class="align-super text-[9px] md:text-xs">™</span></span>
+            </div>
+            <a href="#buy" class="bg-white hover:bg-gray-100 text-blue-700 text-[10px] sm:text-xs font-bold px-3 sm:px-5 py-1.5 sm:py-2 transition-colors uppercase tracking-wide rounded whitespace-nowrap shrink-0">
+                GET STARTED
+            </a>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="max-w-4xl mx-auto px-6 pt-14 pb-10">
+        <div class="text-center mb-8">
+            <h1 class="fade-up delay-1 font-serif text-[#1f5da0] text-3xl md:text-4xl font-bold leading-tight mb-6">
+                You Are Secretly Lying to Everyone That Your Importation Side Hustle Is
+                <em class="text-[#eb7d21]">Making Money.</em>
+            </h1>
+
+            <p class="fade-up delay-2 text-gray-600 italic text-lg max-w-2xl mx-auto leading-relaxed mb-4">
+                You keep slashing prices and posting daily on your WhatsApp status, praying for one alert, while your capital rots in unsold stock.
+            </p>
+
+            <p class="fade-up delay-2 text-gray-800 text-lg max-w-2xl mx-auto leading-relaxed">
+                <strong class="text-[#1f5da0]">Nigerians aren't broke.</strong> Your photos and videos silently trigger their <span class="underline decoration-[#eb7d21] decoration-2 font-semibold">"what I ordered vs. what I got"</span> scam reflex.
+            </p>
+        </div>
+
+        <div class="fade-up delay-4 flex justify-center mt-8">
+            <div class="max-w-2xl w-full">
+                <img src="https://i.postimg.cc/4yR74zn1/Gemini-Generated-Image-uybmm0uybmm0uybm.jpg" alt="Unsold importation stock sitting in cartons" class="w-full rounded shadow-lg border border-gray-200">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ STORY 1: 11:07 P.M. ON A TUESDAY ============ -->
+    <section id="story-start" class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint py-14 px-5">
+        <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
+
+            <div class="flex items-center justify-center gap-4 mb-8 mt-2">
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+                <h2 class="font-serif font-black text-[1.35rem] md:text-2xl text-center text-[#1f5da0] leading-snug tracking-wide">11:07 P.M. ON A TUESDAY</h2>
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+            </div>
+
+            <p class="drop-cap">My name is <strong>Etinosa Victory</strong>.</p>
+
+            <p>It is <strong>11:07 p.m. on a Tuesday</strong>.</p>
+
+            <p>You are lying on your bed, wrapper tied anyhow, phone light shining on your face in the dark room.</p>
+
+            <p>You just posted your products on WhatsApp status three hours ago.</p>
+
+            <p class="font-bold text-black">186 views.</p>
+
+            <p>Your heart jumps. You open the chats.</p>
+
+            <p>Three people asked <em>"How much?"</em></p>
+
+            <p>You answered all three fast-fast. You even added <em>"my dear, I can do delivery for you."</em></p>
+
+            <p>Two of them read and ghosted.</p>
+
+            <p>The last one said, <em>"Okay, I'll get back to you."</em></p>
+
+            <p>My sister... you know that <em>"get back to you."</em></p>
+
+            <p class="font-bold text-[#cc0000]">Na lie.</p>
+
+            <p>They are not getting back to anybody.</p>
+
+            <p>You roll to the other side of the bed and your leg kicks the carton under the bed.</p>
+
+            <p>The carton of goods you imported with <strong>₦350,000</strong>.</p>
+
+            <p><span class="highlight">Goods that have been sitting there for 47 days.</span></p>
+
+            <p>You open your calculator app. You type the numbers again, like the answer will somehow change tonight.</p>
+
+            <p class="font-bold">It doesn't.</p>
+
+            <p>You open Instagram. Another vendor — somebody you even know, somebody who started <strong>AFTER</strong> you — is posting packaging videos. Orders. Alerts. <em>"Thank you for your patronage ma."</em></p>
+
+            <p>You close the app. You stare at the ceiling.</p>
+
+            <p>And one question chokes your chest like smoke:</p>
+
+            <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
+                "Wetin exactly I suppose do to make people buy these things?"
+            </div>
+
+            <!-- COSMETIC: handwritten margin note -->
+            <div class="doodle-note">
+                <svg width="40" height="22" viewBox="0 0 40 22" fill="none" class="inline-block align-[-3px]"><path d="M37,3 C28,16 17,19 7,12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13,4 L6,12 L16,16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                186 views. Zero alerts.
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ STORY 2: YOU WERE SOLD A HALF BUSINESS ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white py-14 px-5">
+        <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
+
+            <div class="flex items-center justify-center gap-4 mb-8 mt-2">
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+                <h2 class="font-serif font-black text-[1.35rem] md:text-2xl text-center text-[#1f5da0] leading-snug tracking-wide">YOU WERE SOLD A HALF BUSINESS</h2>
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+            </div>
+
+            <p>Now let me tell you something that will pain you small... <strong>but it will free you.</strong></p>
+
+            <p class="font-bold text-black">It is not your fault.</p>
+
+            <p>And no — Nigerians do not hate your products. The market is not "too saturated." Your goods are not cursed. Village people are not sitting on your WhatsApp.</p>
+
+            <p>Here is the ugly truth nobody in this importation space wants to say out loud:</p>
+
+            <p class="text-xl font-serif font-bold text-[#1f5da0] text-center my-4">
+                You were sold a <span class="scribble-underline-red">HALF business.</span>
+            </p>
+
+            <p>Every YouTube guru, every "importation coach," every Telegram class — they all taught you the same thing: find product, contact supplier, pay, ship, clear.</p>
+
+            <p class="font-bold">Then they vanished.</p>
+
+            <p>Nobody taught you the second half. The part where a stranger who has never met you sees your product, <strong>feels something</strong>, trusts you, and sends you money.</p>
+
+            <p>Instead, they fed you the biggest lie in Nigerian online business:</p>
+
+            <div class="bg-gray-100 border-l-4 border-[#cc0000] pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
+                "Just keep posting. Visibility is everything. Post more. Get more views. Sales will come."
+            </div>
+
+            <div class="text-center my-4">
+                <span class="rubber-stamp">LIE.</span>
+            </div>
+
+            <p><strong>Views are not customers. Likes are not alerts.</strong></p>
+
+            <p>186 pairs of eyes looked at your product tonight and not one of them reached for their card.</p>
+
+            <p class="font-bold">Why?</p>
+
+            <p>Because your product pictures and price-list flyers don't make anybody <strong>FEEL</strong> anything. They scroll past your flyer the same way they scroll past NEPA bill — with zero emotion.</p>
+
+            <p class="font-bold text-black text-lg"><span class="highlight">Attention without emotion is noise.</span></p>
+
+            <!-- COSMETIC: handwritten margin note -->
+            <div class="doodle-note red">
+                <svg width="40" height="22" viewBox="0 0 40 22" fill="none" class="inline-block align-[-3px]"><path d="M37,3 C28,16 17,19 7,12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13,4 L6,12 L16,16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Read that line again!
+            </div>
+
+            <p>And here is what makes me angry on your behalf: the "solution" they offer you next is even worse.</p>
+
+            <p class="italic font-bold">"Run Facebook ads!"</p>
+
+            <p>So you burn <strong>₦20,000</strong> boosting posts to people in America, your account gets restricted for no reason, and Meta swallows your money like agbalumo seed.</p>
+
+            <p>The whole system keeps you posting, boosting, discounting... and bleeding. While your money rots inside cartons.</p>
+
+            <p class="font-bold text-black">I know you have tried things. Because I tried them ALL.</p>
+
+            <ul class="space-y-4 pl-2 my-6">
+                <li class="flex items-start">
+                    <span class="text-[#cc0000] font-bold mr-3 mt-0.5">✕</span>
+                    <span>I posted on my WhatsApp status every single morning for two months. Plenty views. <strong>Empty bank account.</strong></span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#cc0000] font-bold mr-3 mt-0.5">✕</span>
+                    <span>I dropped my prices. Then dropped them again. Until I was selling with almost zero profit — and people <strong>STILL</strong> said <em>"it's expensive."</em></span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#cc0000] font-bold mr-3 mt-0.5">✕</span>
+                    <span>I ran Facebook ads. <strong>₦15,000 gone.</strong> Three useless DMs and one account restriction warning.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#cc0000] font-bold mr-3 mt-0.5">✕</span>
+                    <span>I begged friends and family. They bought out of pity once... then started dodging my calls like I was a debtor.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#cc0000] font-bold mr-3 mt-0.5">✕</span>
+                    <span>I did giveaway. People rushed to win free product, then disappeared like radio signal.</span>
+                </li>
+                <li class="flex items-start">
+                    <span class="text-[#cc0000] font-bold mr-3 mt-0.5">✕</span>
+                    <span>I copied a big vendor's content word for word. It worked for her. For me? <strong>Silence.</strong></span>
+                </li>
+            </ul>
+
+            <p>Every failure whispered the same poison into my ear:</p>
+
+            <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
+                "Maybe you are just not good at business."
+            </div>
+
+            <p class="font-bold">I almost believed it.</p>
+
+        </div>
+    </section>
+
+    <!-- ============ STORY 3: ROCK BOTTOM + THE BREAKTHROUGH ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint py-14 px-5">
+        <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
+
+            <div class="flex items-center justify-center gap-4 mb-8 mt-2">
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+                <h2 class="font-serif font-black text-[1.35rem] md:text-2xl text-center text-[#1f5da0] leading-snug tracking-wide">THE SATURDAY THAT BROKE ME</h2>
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+            </div>
+
+            <p>My own rock bottom did not come quietly.</p>
+
+            <p>It came one Saturday afternoon, at my cousin's wedding.</p>
+
+            <p>I was sitting on one of those squeaky plastic chairs, wearing fine asoebi that I sewed on credit.</p>
+
+            <p>My auntie — you know those aunties that can use eye to inspect your destiny — walked up to me, looked at me from head to toe, and said loudly:</p>
+
+            <div class="bg-gray-100 border-l-4 border-gray-400 pl-5 pr-4 py-4 italic text-gray-700 my-6 rounded-r">
+                "Nne, how is that your China business? Or should we say... how are the goods enjoying their stay in your room?"
+            </div>
+
+            <p class="font-bold">The whole table laughed.</p>
+
+            <p>I smiled. But inside me, something cracked.</p>
+
+            <p>That night I went home, sat on the floor between my cartons, and cried like PHCN took light in my soul.</p>
+
+            <p>My hands were shaking. I opened my bank app. <strong class="text-[#cc0000]">₦4,217.</strong></p>
+
+            <p>I had spent almost half a million naira. I had goods worth a fortune. And I could not buy myself dinner.</p>
+
+            <p>The shame was physical. It had taste. It had smell — <span class="highlight">the smell of new products I could not sell.</span></p>
+
+            <!-- COSMETIC: handwritten margin note -->
+            <div class="doodle-note">
+                <svg width="40" height="22" viewBox="0 0 40 22" fill="none" class="inline-block align-[-3px]"><path d="M37,3 C28,16 17,19 7,12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M13,4 L6,12 L16,16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                This one hurt most.
+            </div>
+
+            <div class="flex items-center justify-center gap-4 mb-8 mt-14">
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+                <h2 class="font-serif font-black text-[1.35rem] md:text-2xl text-center text-[#1f5da0] leading-snug tracking-wide">THE NIGHT EVERYTHING CHANGED</h2>
+                <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+            </div>
+
+            <p>But you know what?</p>
+
+            <p>That one night on the floor, between those cartons, changed my entire life.</p>
+
+            <p>I wiped my face and made a vow:</p>
+
+            <!-- COSMETIC: rubber stamp -->
+            <div class="text-center mt-4 mb-2">
+                <span class="rubber-stamp rotate-right">NEVER AGAIN</span>
+            </div>
+
+            <div class="border-2 border-[#d19e66] bg-[#fffdf7] py-6 px-8 my-4 rounded">
+                <p class="text-[1.15rem] md:text-[1.3rem] font-serif font-bold italic text-gray-800 leading-relaxed text-center">
+                    "I would read every book, watch every real seller, test every method, and crawl under every rock if necessary, until I figured out why strangers buy from some vendors and run from others — or I would carry those cartons to the village myself."
+                </p>
+            </div>
+
+            <p>The good news for you is this: not only did I figure out how to make strangers stop, watch, and beg to pay... I figured out how to do it <strong>without a Facebook page, without ads wahala, and without leaving my WhatsApp.</strong></p>
+
+            <p>The name of the discovery is <strong class="text-[#1f5da0]">The WhatsApp Magnet Network</strong>.</p>
+
+            <p>And the mechanism gave me this: my entire stuck stock — the same cartons I cried beside — <span class="highlight">cleared out in 19 days.</span></p>
+
+            <p class="font-bold">Same products. Same prices. Different approach.</p>
+
+            <p class="text-xl font-serif font-bold text-[#1f5da0] text-center my-4">
+                I made over <span class="circle-scribble">950,000 naira</span> in 19 days.
+            </p>
+
+            <div class="flex justify-center my-8">
+                <div class="max-w-2xl w-full">
+                    <img src="https://i.postimg.cc/3NQ4rgWF/Gemini-Generated-Image-fmq37tfmq37tfmq3.jpg" alt="Over 950,000 naira cleared in 19 days" class="w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ Same products, same prices — over ₦950,000 cleared in 19 days</p>
+                </div>
+            </div>
+
+            <p>And here is why this matters to you right now: <strong>it can turn the boxes in your room into bank alerts, starting this week.</strong></p>
+
+            <p class="font-bold text-black">Look at what happened when regular people like you tried it:</p>
+
+            <div class="space-y-4 my-6">
+                <div class="bg-white border-l-4 border-[#1f5da0] p-5 rounded-r shadow-sm">
+                    <p class="mb-0">A tired civil servant in Abuja made her first <strong>₦185,000 in 9 days</strong> — without quitting her day job or begging anybody to buy.</p>
+                </div>
+                <div class="bg-white border-l-4 border-[#1f5da0] p-5 rounded-r shadow-sm">
+                    <p class="mb-0">A guy who had burned money on 4 failed side hustles finally cleared his rent arrears and pulled <strong>steady weekly alerts for 6 straight weeks</strong>.</p>
+                </div>
+                <div class="bg-white border-l-4 border-[#1f5da0] p-5 rounded-r shadow-sm">
+                    <p class="mb-0">And a busy mom of two with zero tech skills ran the exact same steps using only an old Android phone and 45 minutes a day — and closed <strong>three paying buyers before Friday</strong>.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============ HOW IT WORKS ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint-warm py-12 px-5">
+        <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
+
+            <h2 class="text-3xl md:text-[2.2rem] font-extrabold text-black text-center mt-8 mb-8 tracking-tight">
+                Look, You Don't Have to Take My Word for Any of This.
+            </h2>
+
+            <p class="indented">Just think about it.</p>
+
+            <p class="indented">You already know that a touching video can make you cry, laugh, or even reach for your own card in 30 seconds — <em>you have done it before.</em></p>
+
+            <p class="indented">And you already know that a flat product picture has never made you feel <strong>ANYTHING</strong>.</p>
+
+            <p class="indented">Doesn't it make sense that the real problem is not your product... it's that your product <strong>never gets the chance to touch anybody's emotions?</strong></p>
+
+            <div class="subhead-breadcrumb text-center text-2xl">Here's How Simple This Actually Is.</div>
+
+            <div class="border-[2px] border-dashed border-[#d19e66] p-6 md:p-8 space-y-8 my-8 bg-white rounded">
+                <div class="flex items-start gap-4">
+                    <div class="bg-[#1f5da0] text-white font-extrabold text-lg w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-1">1</div>
+                    <div>
+                        <p class="font-bold text-black text-lg mb-1">Step 1</p>
+                        <p class="indented">You take the products already sitting in your room and turn them into short, high-emotion videos using the templates inside. <strong>Your phone. No camera. No editing wahala.</strong></p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-[#1f5da0] text-white font-extrabold text-lg w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-1">2</div>
+                    <div>
+                        <p class="font-bold text-black text-lg mb-1">Step 2</p>
+                        <p class="indented">You launch them straight from your WhatsApp using the Magnet Network method. <strong>Zero Facebook page. Zero ad account. Zero restrictions.</strong></p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4">
+                    <div class="bg-[#1f5da0] text-white font-extrabold text-lg w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-1">3</div>
+                    <div>
+                        <p class="font-bold text-black text-lg mb-1">Step 3</p>
+                        <p class="indented">The video makes strangers <strong>FEEL the need</strong> before their brain starts pricing. They message you already wanting to buy — <strong>you just collect payment.</strong></p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="indented font-bold">That's it. No begging. No discounts. No dancing on TikTok. <span class="highlight">Just emotion doing the selling for you.</span></p>
+
+            <div class="bg-white border border-gray-200 p-6 rounded my-8 text-center shadow-sm">
+                <p class="mb-0">In other words, you have been trying to light a fire with <strong>two wet sticks</strong>. The WhatsApp Magnet Network is <span class="underscore">the match</span>. Your buyers were always there, scrolling, waiting for something that moves them.</p>
+            </div>
+
+            <p class="indented">When you think about it that way, doesn't it make sense that the vendors cashing out daily are not smarter than you — they just stopped shouting <em>"buy my market"</em> and started <strong>making people feel their market?</strong></p>
+
+            <p class="indented font-bold text-black text-xl">If that makes sense to you, let me show you exactly how to start.</p>
+        </div>
+    </section>
+
+    <!-- ============ THE PRODUCT ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white py-12 px-5">
+        <div class="max-w-[800px] w-full text-[1.05rem] leading-[1.8] space-y-6">
+
+            <p class="indented">By now, you understand that those unsold cartons are <strong>not your fault</strong>.</p>
+
+            <p class="indented">You understand that posting flyers and dropping prices was never going to work, because <strong>views without emotion will never produce alerts</strong>.</p>
+
+            <p class="indented">And you understand that the WhatsApp Magnet Network is the <strong>only thing</strong> built to fix <strong>THAT</strong> part.</p>
+
+            <p class="indented font-bold text-black text-lg">So here's exactly how we go from "goods gathering dust" to "goods gathering alerts"...</p>
+
+            <p class="indented">I packaged everything into a simple-to-use playbook.</p>
+
+            <div class="text-[#F37F1B] font-bold items-center justify-center text-center text-2xl md:text-3xl mb-1 py-4">
+                It's called:
+            </div>
+
+            <div class="flex gap-6 mb-2 items-center justify-center">
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform -rotate-12"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="mt-2"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <svg width="24" height="40" viewBox="0 0 24 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="transform rotate-12"><path d="M12 2L12 35M12 35L4 25M12 35L20 25" stroke="#F87171" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+
+            <h2 class="text-[#1f5da0] font-serif font-extrabold text-3xl md:text-4xl mb-6 tracking-tight text-center">
+                THE STOCK TO CASH PLAYBOOK™
+            </h2>
+
+            <div class="flex justify-center my-8">
+                <div>
+                    <img src="https://i.postimg.cc/63kR7kbW/Gemini-Generated-Image-oggvzgoggvzgoggv.jpg" alt="The Stock To Cash Playbook" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ The complete Stock To Cash Playbook™ — turn stuck cartons into daily alerts</p>
+                </div>
+            </div>
+
+            <p class="indented">It's the complete step-by-step system that took me from crying between cartons to <strong>clearing my entire stock in 19 days</strong> — broken down so a total beginner can start tonight.</p>
+
+            <p class="indented font-bold">No Facebook page.</p>
+            <p class="indented font-bold">No ad budget.</p>
+            <p class="indented font-bold">No tech skills.</p>
+            <p class="indented font-bold">No begging friends.</p>
+
+            <div class="striped-blue-box py-6 px-8 my-8 text-center">
+                <p class="text-white text-[1.25rem] md:text-[1.45rem] font-bold leading-snug font-serif">
+                    Same products. Same WhatsApp. Same phone.<br>Built specifically to make strangers FEEL your product and buy.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ WHAT YOU GET + QUOTES + BONUSES ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white pb-12 px-5">
+        <div class="max-w-[850px] w-full">
+
+            <!-- WHAT YOU GET BOX -->
+            <div class="border-[2px] border-[#313840] mb-12 bg-white shadow-lg">
+                <div class="bg-[#1f5da0] text-white text-center py-5 px-6 text-[1.4rem] md:text-[1.6rem] font-bold leading-tight">
+                    Here's What You Get Inside THE STOCK TO CASH PLAYBOOK™
+                </div>
+
+                <div class="p-6 md:p-10 text-[1.05rem] leading-[1.65]">
+                    <ul class="space-y-7">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>The <strong>"30-Second Emotion Hook"</strong> formula that makes strangers stop mid-scroll and feel an urgent need for a product they never planned to buy — and why it works even if your product is "common."</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>The <strong>exact video structure big vendors hide</strong> — the first 3 seconds decide everything, and I'll show you the 5 openings that force thumbs to freeze.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>How to <strong>launch videos straight from WhatsApp</strong> and pull buyers from groups, statuses, and communities you already belong to — zero Facebook Page needed, zero restriction fear.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>Why dropping your price is silently <strong>KILLING</strong> your sales — and the <strong>"Value Framing" trick</strong> that makes people happily pay your FULL price.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>The <strong>follow-up message script</strong> that resurrects "I'll get back to you" people — 4 out of 10 come back and PAY.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>The <strong>"Ghost Buyer Detector"</strong>: how to know within 2 chats who will pay and who is wasting your data — stop losing sleep over unserious people.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>How to make <strong>one emotional video sell for you for weeks while you sleep</strong> — the same clip, new buyers, every day.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span>The <strong>"Room Clearance Weekend" plan</strong> — the exact 3-day sequence to move stuck old stock FAST without selling at a loss.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- HEAR FROM PEOPLE WHO USED IT -->
+            <div class="mb-14">
+                <div class="flex items-center justify-center gap-4 mb-8">
+                    <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+                    <h2 class="font-serif font-black text-[1.35rem] md:text-2xl text-center text-[#1f5da0] leading-snug tracking-wide">HEAR FROM PEOPLE WHO USED IT</h2>
+                    <span class="hidden sm:block w-10 md:w-16 h-px bg-[#1f5da0]/40"></span>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-[#fefbf3] border-l-4 border-[#eb7d21] p-5 rounded-r shadow-sm">
+                        <p class="italic text-gray-800 text-[1.02rem] leading-relaxed">"I had ₦280k worth of goods sitting for two months. First weekend after the playbook, I moved 40% of my stock. I was screaming in my room."</p>
+                        <p class="font-bold text-[#1f5da0] text-sm mt-2">— Ngozi, Enugu</p>
+                    </div>
+                    <div class="bg-[#fefbf3] border-l-4 border-[#eb7d21] p-5 rounded-r shadow-sm">
+                        <p class="italic text-gray-800 text-[1.02rem] leading-relaxed">"No Facebook ads. Nothing. Just my WhatsApp and the video templates. ₦96,000 in my first week."</p>
+                        <p class="font-bold text-[#1f5da0] text-sm mt-2">— Ibrahim, Ilorin</p>
+                    </div>
+                    <div class="bg-[#fefbf3] border-l-4 border-[#eb7d21] p-5 rounded-r shadow-sm">
+                        <p class="italic text-gray-800 text-[1.02rem] leading-relaxed">"I almost gave up and sold everything at cost price. My sister, this playbook saved my business and my pride."</p>
+                        <p class="font-bold text-[#1f5da0] text-sm mt-2">— Blessing, Port Harcourt</p>
+                    </div>
+                    <div class="bg-[#fefbf3] border-l-4 border-[#eb7d21] p-5 rounded-r shadow-sm">
+                        <p class="italic text-gray-800 text-[1.02rem] leading-relaxed">"The follow-up script alone brought back 6 people who ghosted me. Four paid."</p>
+                        <p class="font-bold text-[#1f5da0] text-sm mt-2">— Tunde, Lagos</p>
+                    </div>
+                    <div class="bg-[#fefbf3] border-l-4 border-[#eb7d21] p-5 rounded-r shadow-sm">
+                        <p class="italic text-gray-800 text-[1.02rem] leading-relaxed">"I use a small Tecno phone. No ring light. Nothing. And buyers now find ME. E still dey surprise me."</p>
+                        <p class="font-bold text-[#1f5da0] text-sm mt-2">— Amara, Onitsha</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BONUSES -->
+            <div class="w-full">
+                <div class="bg-[#eb7d21] text-white text-center py-4 px-6 text-[1.4rem] md:text-[1.5rem] font-bold tracking-wide uppercase mb-10">
+                    EXCLUSIVE BONUSES INCLUDED <span class="font-normal text-sm">(Worth ₦29,500 Alone)</span>
+                </div>
+
+                <div class="text-[1.05rem] leading-[1.65]">
+                    <ul class="space-y-8 pl-4 pr-2">
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #1: The First-Sale-In-7-Days Quick Start Map (₦7,500 Value)</strong> — Most people don't fail because the system no work. They fail because they don't know where to start. That's why I'm handing you a day-by-day map: Day 1 do this, Day 2 do this. In the next 7 days, you'll make your first emotional video and your first sale. <strong>No guesswork. No overwhelm. Just follow the map.</strong></span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #2: 50 Done-For-You Video Scripts &amp; Caption Templates (₦10,000 Value)</strong> — I'm also giving you the exact word-for-word scripts and captions I used to clear my own stock. I've already written everything — the hooks, the emotion lines, the closes. <strong>You just swap in your product name.</strong> This alone would cost you months of painful trial and error to figure out yourself.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-6 h-6 text-[#eb7d21] mr-4 shrink-0 translate-y-[3px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                            <span><strong class="font-bold text-black">BONUS #3: The Buyer-Ready WhatsApp Groups Directory (₦12,000 Value)</strong> — This is the "unfair advantage" bonus. A curated list of active, buying-and-selling WhatsApp communities where your videos are <strong>WELCOME</strong> — not deleted by angry admins. This is where the buyers are hiding. I'm only including it now because I want your first win to come FAST.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SOCIAL PROOF ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center screen-tint py-12 px-5">
+        <div class="max-w-[850px] w-full">
+
+            <div class="bg-[#1f5da0] text-white text-center py-4 px-6 text-[1.4rem] md:text-[1.5rem] font-bold tracking-wide uppercase mb-10">
+                See Why People Are Raving About This System…
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                <div>
+                    <img src="https://i.postimg.cc/7hrGPgb5/Gemini-Generated-Image-8201yb8201yb8201.jpg" alt="Real results from The Stock To Cash Playbook" class="w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ Real results from vendors clearing stuck inventory</p>
+                </div>
+                <div>
+                    <img src="https://i.postimg.cc/prMhVDyp/444.jpg" alt="Vendor feedback and alerts" class="w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ WhatsApp alerts coming in without Facebook ads</p>
+                </div>
+                <div>
+                    <img src="https://i.postimg.cc/ZnzBYr09/33.jpg" alt="Customer message and order confirmation" class="w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ Proof that the system works for everyday importers</p>
+                </div>
+                <div>
+                    <img src="https://i.postimg.cc/ZnzBYr0v/2.jpg" alt="Stock clearance testimonial" class="w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ Results speak louder than promises</p>
+                </div>
+            </div>
+
+            <div class="flex justify-center my-8">
+                <div>
+                    <img src="https://i.postimg.cc/Kz6LK6pm/Gemini-Generated-Image-wghu68wghu68wghu.jpg" alt="More vendor wins and sales proof" class="max-w-full rounded shadow-lg border border-gray-200">
+                    <p class="img-caption">▲ People are turning unsold cartons into consistent bank alerts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ GUARANTEE + PRICING ============ -->
+    <section class="font-sans text-gray-800 antialiased w-full flex flex-col items-center bg-white py-12 px-5">
+        <div class="max-w-[850px] w-full">
+
+            <!-- GUARANTEE -->
+            <div class="guarantee-box w-full py-14 px-6 md:px-10 my-10">
+                <h2 class="text-[#cc0000] text-2xl md:text-[1.7rem] font-bold text-center leading-snug mb-6 mt-2">
+                    My "Sell Or Refund" Guarantee
+                </h2>
+                <p class="text-gray-800 text-[1.05rem] leading-[1.8] mb-6 text-center max-w-[650px] mx-auto">
+                    Here's my promise to you. Get the playbook. Use it for <strong>30 days</strong>. If you don't see serious buyers messaging you, if your stock doesn't start moving, just email my team. <strong>No questions. No hoops. No "prove you tried it." Just a full refund.</strong>
+                </p>
+                <p class="text-gray-700 text-[1.05rem] leading-[1.8] text-center max-w-[600px] mx-auto">
+                    <em>Why would I offer this?</em> Because I sat where you're sitting. I know what <strong>₦3,500</strong> means when money is tight. <strong>I will not let you risk it on me.</strong>
+                </p>
+                <div class="flex justify-center mt-6">
+                    <span class="rubber-stamp">RISK-FREE</span>
+                </div>
+            </div>
+
+            <!-- PRICING BOX -->
+            <div id="buy" class="bg-white border-[2px] border-[#313840] p-8 md:p-10 shadow-lg">
+                <div id="cta-trigger" class="text-center mb-8">
+                    <p class="text-[1.05rem] leading-[1.8] font-bold text-black mb-4">So let's add this up.</p>
+                    <p class="text-[1.05rem] leading-[1.8]">The Stock to Cash Playbook™: <span class="line-through text-gray-400">₦25,000</span></p>
+                    <p class="text-[1.05rem] leading-[1.8]">The Quick Start Map: <span class="line-through text-gray-400">₦7,500</span></p>
+                    <p class="text-[1.05rem] leading-[1.8]">50 Done-For-You Video Scripts &amp; Captions: <span class="line-through text-gray-400">₦10,000</span></p>
+                    <p class="text-[1.05rem] leading-[1.8]">The Buyer-Ready WhatsApp Groups Directory: <span class="line-through text-gray-400">₦12,000</span></p>
+                    <p class="text-[1.05rem] leading-[1.8]">My 30-Day "Sell Or Refund" Guarantee: <strong>Priceless</strong></p>
+
+                    <div class="border-t-2 border-dashed border-gray-300 my-6"></div>
+
+                    <p class="text-[1.05rem] leading-[1.8] font-bold text-black text-xl">Total Value: ₦54,500</p>
+                    <p class="text-[1.05rem] leading-[1.8] mt-4 text-gray-600">But you're not paying ₦54,500. You're not paying ₦25,000. You're not even paying ₦10,000.</p>
+                    <p class="text-[1.05rem] leading-[1.8] mt-2">Today, because I want this in the hands of every importer who is suffering in silence, you get everything — the complete playbook plus all 3 bonuses — for just:</p>
+                    <p class="text-[2.5rem] md:text-[3.5rem] font-extrabold text-[#cc0000] my-4 font-serif">₦3,500</p>
+                    <p class="text-[1.05rem] leading-[1.8] text-gray-600">That's less than one plate of food for two people. And unlike that food, <strong>this pays you back every time an alert drops.</strong></p>
+                    <p class="text-[1.05rem] leading-[1.8] text-[#1f5da0] font-semibold mt-3">And if ₦3,500 is tight right now, you can start with ₦2,000 today and complete it in 7 days. No interest. No stress.</p>
+                </div>
+
+                <div class="border-[2px] border-dashed border-[#d19e66] p-6 md:p-8 mb-8 bg-[#fefbf3]">
+                    <h3 class="font-bold text-black text-xl mb-4 text-center">Here's What You Are Going to Get</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>The Stock to Cash Playbook™ <span class="text-gray-400">(₦25,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>BONUS #1: The First-Sale-In-7-Days Quick Start Map <span class="text-gray-400">(₦7,500 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>BONUS #2: 50 Done-For-You Video Scripts &amp; Caption Templates <span class="text-gray-400">(₦10,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>BONUS #3: The Buyer-Ready WhatsApp Groups Directory <span class="text-gray-400">(₦12,000 Value)</span></span>
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-[#f28500] mr-3 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"></path></svg>
+                            <span>My 30-Day "Sell Or Refund" Guarantee <span class="text-gray-400">(Priceless)</span></span>
+                        </li>
+                    </ul>
+                    <div class="border-t-2 border-dashed border-gray-300 my-5"></div>
+                    <p class="text-center font-bold text-black text-xl">Total Value: <span class="line-through text-gray-400">₦54,500</span></p>
+                    <p class="text-center mt-2 font-bold text-[#cc0000] text-3xl font-serif">Your Investment Today: ₦3,500</p>
+                </div>
+
+                <div class="flex justify-center w-full my-8">
+                    <!-- REPLACE "#" WITH YOUR CHECKOUT LINK -->
+                    <a href="#checkout"
+                       class="bg-[#f28500] hover:bg-[#d97700] text-white font-bold py-5 px-8 md:px-12 rounded shadow-[0_5px_0_#c76d00] text-lg md:text-xl transition-transform active:translate-y-[5px] active:shadow-none text-center w-full max-w-[650px] block">
+                        YES, TURN MY STOCK TO CASH →
+                    </a>
+                </div>
+            </div>
+
+            <!-- CLOSING SECTION -->
+            <div class="bg-white p-8 md:p-10 mt-10">
+                <div class="subhead-breadcrumb text-center text-2xl md:text-[1.6rem]">So Here's What Happens Now...</div>
+
+                <p class="text-[1.05rem] leading-[1.8] mb-6 indented">You've seen everything. You have two options. Only two.</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <div class="border-2 border-green-600 bg-[#f0fdf4] p-6 rounded">
+                        <p class="font-bold text-green-700 text-lg mb-3">OPTION A</p>
+                        <p class="text-[1.05rem] leading-[1.8]">You tap the button below and get instant access to the Stock to Cash Playbook. In the next <strong>60 seconds</strong>, it's in your hands. Tonight, you'll know exactly why strangers ran from your page. And before the weekend, you'll post your first video that makes buyers come to <strong>YOU</strong>.</p>
+                    </div>
+                    <div class="border-2 border-[#cc0000] bg-[#fff5f5] p-6 rounded">
+                        <p class="font-bold text-[#cc0000] text-lg mb-3">OPTION B</p>
+                        <p class="text-[1.05rem] leading-[1.8]">You close this page and keep posting flyers. In one week — <strong>186 views, zero sales</strong>, again. In one month, you drop your price until there's no profit left. In one year, those cartons are still in your room... except now they're old stock, and another auntie at another owambe is asking about <em>"your China business."</em> And you'll know the answer was right here, and you walked past it.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 border border-gray-200 p-6 rounded my-8">
+                    <p class="font-bold text-black text-lg mb-3">But fair warning: this is not for everybody.</p>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <span class="text-[#cc0000] font-bold mr-3">✕</span>
+                            <span>This is not for people looking for <strong>overnight millions</strong> without lifting a finger.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#cc0000] font-bold mr-3">✕</span>
+                            <span>This is not for people who will buy it and <strong>never open it</strong>.</span>
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-[#cc0000] font-bold mr-3">✕</span>
+                            <span>And it's definitely not for people who enjoy <strong>complaining</strong> more than they enjoy selling.</span>
+                        </li>
+                    </ul>
+                    <p class="mt-4 font-bold text-black">This is only for importers who are ready to make strangers <span class="highlight">FEEL their products</span>. People who can follow simple steps on the phone they already have. People who are tired — truly <strong>TIRED</strong> — of suffering in silence.</p>
+                </div>
+
+                <p class="text-[1.05rem] leading-[1.8] mb-6 indented">So if you're looking for another excuse, abeg, close this page. I mean it. The woman crying between cartons didn't need another excuse. <strong>She needed a match.</strong></p>
+
+                <p class="text-[1.05rem] leading-[1.8] mb-6 indented">And remember — you're protected by my <strong>30-Day Sell Or Refund Guarantee</strong>. The only thing you risk by trying is one evening of reading. The thing you risk by walking away is another year of trapped money and secret shame.</p>
+
+                <p class="text-[1.05rem] leading-[1.8] mb-6 indented">So here's exactly what to do. Look for the button below. It says <strong>"YES, TURN MY STOCK TO CASH."</strong> Tap it. Fill your details. It takes <strong>90 seconds</strong>. The playbook lands instantly.</p>
+
+                <p class="text-[1.05rem] leading-[1.8] mb-8 indented font-bold text-[#cc0000] text-lg">Do it now. The ₦3,500 price and the bonuses will not stay like this forever.</p>
+
+                <p class="text-[1.05rem] leading-[1.8] mb-2">I can't wait to hear about your first alert.</p>
+                <p class="signature text-3xl md:text-4xl mb-8">— Victory</p>
+
+                <div class="border-t border-gray-200 pt-6 mt-6">
+                    <p class="text-[1.05rem] leading-[1.8] mb-6"><strong>P.S.</strong> Same products. Same WhatsApp. Same phone. The only difference between the vendors cashing out weekly and you... is that their products make people <span class="highlight">FEEL something</span>. Yours can too — starting tonight. <strong>Tap the button.</strong></p>
+                </div>
+
+                <div class="flex justify-center w-full my-10">
+                    <!-- REPLACE "#" WITH YOUR CHECKOUT LINK -->
+                    <a href="#checkout"
+                       class="bg-[#f28500] hover:bg-[#d97700] text-white font-bold py-5 px-8 md:px-12 rounded shadow-[0_5px_0_#c76d00] text-lg md:text-xl transition-transform active:translate-y-[5px] active:shadow-none text-center w-full max-w-[650px] block">
+                        YES, TURN MY STOCK TO CASH →
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FLOATING WHATSAPP BUTTON ============ -->
+    <!-- REPLACE "https://wa.me/YOUR_WHATSAPP_LINK" WITH VICTORY'S WHATSAPP LINK -->
+    <a id="whatsapp-float"
+       href="https://wa.me/YOUR_WHATSAPP_LINK"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Victory on WhatsApp">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16 .5C7.44.5.5 7.44.5 16c0 2.73.71 5.4 2.07 7.75L.38 31.62l8.08-2.12A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.42 0-4.79-.65-6.86-1.88l-.49-.29-4.79 1.26 1.28-4.67-.32-.51A12.82 12.82 0 0 1 3.12 16C3.12 8.9 8.9 3.12 16 3.12S28.88 8.9 28.88 16 23.1 28.88 16 28.88zm7.06-9.63c-.39-.19-2.29-1.13-2.64-1.26-.36-.13-.62-.19-.88.19-.26.39-1 1.26-1.23 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.93-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.18-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.88-2.11-1.2-2.89-.32-.76-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.03.49-.36.39-1.36 1.33-1.36 3.24s1.39 3.76 1.58 4.02c.19.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.21.82.93.3 1.78.25 2.45.15.75-.11 2.29-.94 2.61-1.84.32-.91.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/>
+        </svg>
+        <span>Ask Victory</span>
+    </a>
+
+    <!-- ============ STICKY BOTTOM CTA BAR ============ -->
+    <div id="sticky-cta">
+        <a href="#buy" class="cta-btn !my-0">YES, TURN MY STOCK TO CASH →</a>
+    </div>
+
+    <script>
+        const triggerSection = document.getElementById("cta-trigger");
+        const stickyCTA = document.getElementById("sticky-cta");
+        const whatsappBtn = document.getElementById("whatsapp-float");
+        const storyStart = document.getElementById("story-start");
+        let hiddenForever = false;
+
+        function syncWhatsAppPosition(isStickyVisible) {
+            if (!whatsappBtn) return;
+            if (isStickyVisible && !hiddenForever) {
+                const stickyHeight = stickyCTA.offsetHeight || 88;
+                whatsappBtn.style.bottom = (stickyHeight + 14) + "px";
+            } else {
+                whatsappBtn.style.bottom = "20px";
+            }
+        }
+
+        function hideForever() {
+            hiddenForever = true;
+            stickyCTA.classList.remove("show");
+            syncWhatsAppPosition(false);
+            if (observer) observer.disconnect();
+        }
+
+        function handleScroll() {
+            const scrollDistance = document.documentElement.scrollHeight - window.innerHeight;
+            const fifteenPercent = scrollDistance * 0.15;
+
+            const pastLead = storyStart
+                ? storyStart.getBoundingClientRect().top < window.innerHeight * 0.85
+                : window.scrollY > fifteenPercent;
+
+            if (whatsappBtn) {
+                if (pastLead) {
+                    whatsappBtn.classList.add("show");
+                } else {
+                    whatsappBtn.classList.remove("show");
+                }
+            }
+
+            if (!hiddenForever) {
+                if (window.scrollY > fifteenPercent) {
+                    stickyCTA.classList.add("show");
+                    syncWhatsAppPosition(true);
+                } else {
+                    stickyCTA.classList.remove("show");
+                    syncWhatsAppPosition(false);
+                }
+            }
+        }
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        hideForever();
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        if (triggerSection) {
+            observer.observe(triggerSection);
+        }
+
+        stickyCTA.addEventListener("click", hideForever);
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('resize', handleScroll);
+        handleScroll();
+    </script>
+
+</body>
+</html>
